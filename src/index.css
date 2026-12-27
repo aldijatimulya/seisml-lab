@@ -1,0 +1,15 @@
+@import "tailwindcss";
+body { @apply bg-slate-50 text-slate-900; }
+.card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; min-width: 0; }
+.btn { @apply rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50 cursor-pointer; }
+.btn2 { @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100 cursor-pointer; }
+.input { @apply w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-sm; }
+.prose2 { @apply text-[15px] leading-relaxed; }
+.prose2 h2 { @apply mt-5 mb-2 text-lg font-semibold text-teal-800; }
+.prose2 p { @apply my-2; }
+.prose2 ul { @apply my-2 list-disc pl-5; }
+.prose2 table { @apply my-3 block overflow-x-auto text-sm; }
+.prose2 th, .prose2 td { @apply border border-slate-300 px-2 py-1 text-left; }
+.prose2 code { @apply rounded bg-slate-100 px-1; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+@media print { nav, .no-print { display: none !important; } }

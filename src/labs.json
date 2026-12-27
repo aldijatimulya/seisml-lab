@@ -1,0 +1,1125 @@
+[
+ {
+  "id": "gelombang",
+  "group": "Proses",
+  "module": "m1",
+  "title": "Gelombang & Impedansi",
+  "desc": "Modulus elastik, koefisien refleksi, simulasi beda hingga 1-D",
+  "params": [
+   {
+    "key": "vp1",
+    "label": "Vp lapisan 1 (m/s)",
+    "type": "range",
+    "default": 1500,
+    "min": 300,
+    "max": 6000,
+    "step": 50
+   },
+   {
+    "key": "vs1",
+    "label": "Vs lapisan 1 (m/s)",
+    "type": "range",
+    "default": 500,
+    "min": 50,
+    "max": 3500,
+    "step": 25
+   },
+   {
+    "key": "rho1",
+    "label": "ρ1 (kg/m³)",
+    "type": "range",
+    "default": 1700,
+    "min": 1000,
+    "max": 3000,
+    "step": 50
+   },
+   {
+    "key": "vp2",
+    "label": "Vp lapisan 2 (m/s)",
+    "type": "range",
+    "default": 3000,
+    "min": 300,
+    "max": 6000,
+    "step": 50
+   },
+   {
+    "key": "rho2",
+    "label": "ρ2 (kg/m³)",
+    "type": "range",
+    "default": 2300,
+    "min": 1000,
+    "max": 3000,
+    "step": 50
+   },
+   {
+    "key": "freq",
+    "label": "Frekuensi sumber (Hz)",
+    "type": "range",
+    "default": 25,
+    "min": 5,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "key": "courant",
+    "label": "Bilangan Courant",
+    "type": "range",
+    "default": 0.9,
+    "min": 0.3,
+    "max": 1.05,
+    "step": 0.05
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "data",
+  "group": "Proses",
+  "module": "m2",
+  "title": "Baca Data SEG-Y / miniSEED",
+  "desc": "Unggah data, lihat header, filter, normalisasi, ekspor",
+  "params": [
+   {
+    "key": "file",
+    "label": "File (.sgy .segy .mseed .csv), kosongkan untuk contoh",
+    "type": "file"
+   },
+   {
+    "key": "filter",
+    "label": "Filter",
+    "type": "select",
+    "default": "bandpass",
+    "options": [
+     [
+      "bandpass",
+      "Bandpass Butterworth"
+     ],
+     [
+      "none",
+      "Tanpa filter"
+     ]
+    ]
+   },
+   {
+    "key": "f_low",
+    "label": "f rendah (Hz)",
+    "type": "range",
+    "default": 5,
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1
+   },
+   {
+    "key": "f_high",
+    "label": "f tinggi (Hz)",
+    "type": "range",
+    "default": 60,
+    "min": 1,
+    "max": 500,
+    "step": 1
+   },
+   {
+    "key": "norm",
+    "label": "Normalisasi",
+    "type": "select",
+    "default": "trace",
+    "options": [
+     [
+      "none",
+      "Tidak ada"
+     ],
+     [
+      "trace",
+      "Per trace"
+     ],
+     [
+      "agc",
+      "AGC"
+     ]
+    ]
+   },
+   {
+    "key": "agc_ms",
+    "label": "Jendela AGC (ms)",
+    "type": "range",
+    "default": 200,
+    "min": 20,
+    "max": 2000,
+    "step": 10
+   },
+   {
+    "key": "trace",
+    "label": "Trace ditampilkan",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "key": "dt_override",
+    "label": "dt manual (ms), 0 = dari header",
+    "type": "range",
+    "default": 0,
+    "min": 0,
+    "max": 20,
+    "step": 0.1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy"
+  ]
+ },
+ {
+  "id": "sinyal",
+  "group": "Proses",
+  "module": "m3",
+  "title": "Sinyal Digital & Filter",
+  "desc": "Sampling, aliasing, FFT, bandpass, SNR",
+  "params": [
+   {
+    "key": "fs",
+    "label": "Frekuensi sampling (Hz)",
+    "type": "range",
+    "default": 500,
+    "min": 100,
+    "max": 2000,
+    "step": 50
+   },
+   {
+    "key": "fsig",
+    "label": "Frekuensi sinyal (Hz)",
+    "type": "range",
+    "default": 30,
+    "min": 10,
+    "max": 80,
+    "step": 1
+   },
+   {
+    "key": "fnoise",
+    "label": "Frekuensi noise koheren (Hz)",
+    "type": "range",
+    "default": 8,
+    "min": 2,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "key": "ground_roll",
+    "label": "Amplitudo noise koheren",
+    "type": "range",
+    "default": 0.6,
+    "min": 0,
+    "max": 2,
+    "step": 0.1
+   },
+   {
+    "key": "noise",
+    "label": "Noise acak (σ)",
+    "type": "range",
+    "default": 0.15,
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "key": "f_low",
+    "label": "f rendah filter (Hz)",
+    "type": "range",
+    "default": 15,
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "key": "f_high",
+    "label": "f tinggi filter (Hz)",
+    "type": "range",
+    "default": 70,
+    "min": 10,
+    "max": 400,
+    "step": 5
+   },
+   {
+    "key": "order",
+    "label": "Orde filter",
+    "type": "range",
+    "default": 4,
+    "min": 2,
+    "max": 8,
+    "step": 1
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy"
+  ]
+ },
+ {
+  "id": "dekonvolusi",
+  "group": "Proses",
+  "module": "m3",
+  "title": "Dekonvolusi Wiener",
+  "desc": "Model konvolusi dan spiking deconvolution",
+  "params": [
+   {
+    "key": "freq",
+    "label": "Frekuensi wavelet (Hz)",
+    "type": "range",
+    "default": 25,
+    "min": 10,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "key": "nref",
+    "label": "Jumlah reflektor",
+    "type": "range",
+    "default": 12,
+    "min": 3,
+    "max": 40,
+    "step": 1
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.005,
+    "min": 0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   {
+    "key": "oplen",
+    "label": "Panjang operator (sampel)",
+    "type": "range",
+    "default": 60,
+    "min": 10,
+    "max": 200,
+    "step": 5
+   },
+   {
+    "key": "prewhite",
+    "label": "Prewhitening (%)",
+    "type": "range",
+    "default": 0.1,
+    "min": 0,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy"
+  ]
+ },
+ {
+  "id": "refraksi",
+  "group": "Interpretasi",
+  "module": "m4",
+  "title": "Seismik Refraksi",
+  "desc": "First-break picking, kurva T-X, kecepatan dan kedalaman lapisan",
+  "params": [
+   {
+    "key": "layers",
+    "label": "Jumlah lapisan",
+    "type": "select",
+    "default": 2,
+    "options": [
+     [
+      2,
+      "2 lapisan"
+     ],
+     [
+      3,
+      "3 lapisan"
+     ]
+    ]
+   },
+   {
+    "key": "v1",
+    "label": "V1 sintetik (m/s)",
+    "type": "range",
+    "default": 500,
+    "min": 200,
+    "max": 1500,
+    "step": 25
+   },
+   {
+    "key": "v2",
+    "label": "V2 sintetik (m/s)",
+    "type": "range",
+    "default": 1700,
+    "min": 400,
+    "max": 3500,
+    "step": 25
+   },
+   {
+    "key": "v3",
+    "label": "V3 sintetik (m/s)",
+    "type": "range",
+    "default": 3200,
+    "min": 800,
+    "max": 6000,
+    "step": 100
+   },
+   {
+    "key": "h1",
+    "label": "h1 (m)",
+    "type": "range",
+    "default": 5,
+    "min": 1,
+    "max": 20,
+    "step": 0.5
+   },
+   {
+    "key": "h2",
+    "label": "h2 (m)",
+    "type": "range",
+    "default": 8,
+    "min": 2,
+    "max": 30,
+    "step": 0.5
+   },
+   {
+    "key": "dx",
+    "label": "Jarak geofon (m)",
+    "type": "range",
+    "default": 2,
+    "min": 1,
+    "max": 5,
+    "step": 0.5
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.02,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01
+   },
+   {
+    "key": "picker",
+    "label": "Metode picking",
+    "type": "select",
+    "default": "aic",
+    "options": [
+     [
+      "aic",
+      "AIC"
+     ],
+     [
+      "stalta",
+      "STA/LTA"
+     ]
+    ]
+   },
+   {
+    "key": "threshold",
+    "label": "Ambang STA/LTA",
+    "type": "range",
+    "default": 8,
+    "min": 2,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "key": "picks",
+    "label": "Picking sendiri: baris 'offset_m,waktu_ms' (opsional)",
+    "type": "textarea",
+    "default": ""
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "refleksi",
+  "group": "Interpretasi",
+  "module": "m4",
+  "title": "Refleksi: CMP, Semblance, NMO, Dix",
+  "desc": "Analisis kecepatan, koreksi NMO, stacking",
+  "params": [
+   {
+    "key": "h1",
+    "label": "Tebal 1 (m)",
+    "type": "range",
+    "default": 300,
+    "min": 100,
+    "max": 500,
+    "step": 10
+   },
+   {
+    "key": "v1",
+    "label": "V interval 1 (m/s)",
+    "type": "range",
+    "default": 1700,
+    "min": 1500,
+    "max": 2500,
+    "step": 50
+   },
+   {
+    "key": "h2",
+    "label": "Tebal 2 (m)",
+    "type": "range",
+    "default": 350,
+    "min": 100,
+    "max": 500,
+    "step": 10
+   },
+   {
+    "key": "v2",
+    "label": "V interval 2 (m/s)",
+    "type": "range",
+    "default": 2300,
+    "min": 1700,
+    "max": 3200,
+    "step": 50
+   },
+   {
+    "key": "h3",
+    "label": "Tebal 3 (m)",
+    "type": "range",
+    "default": 450,
+    "min": 100,
+    "max": 600,
+    "step": 10
+   },
+   {
+    "key": "v3",
+    "label": "V interval 3 (m/s)",
+    "type": "range",
+    "default": 3000,
+    "min": 2000,
+    "max": 3800,
+    "step": 50
+   },
+   {
+    "key": "freq",
+    "label": "Frekuensi Ricker (Hz)",
+    "type": "range",
+    "default": 30,
+    "min": 15,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.2,
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "key": "stretch",
+    "label": "Stretch mute (%)",
+    "type": "range",
+    "default": 60,
+    "min": 10,
+    "max": 200,
+    "step": 5
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "migrasi",
+  "group": "Interpretasi",
+  "module": "m5",
+  "title": "Migrasi Kirchhoff",
+  "desc": "Kolaps hiperbola difraksi dan efek kecepatan salah",
+  "params": [
+   {
+    "key": "v",
+    "label": "Kecepatan medium (m/s)",
+    "type": "range",
+    "default": 2000,
+    "min": 1500,
+    "max": 3500,
+    "step": 50
+   },
+   {
+    "key": "vmig",
+    "label": "Kecepatan migrasi (m/s)",
+    "type": "range",
+    "default": 2000,
+    "min": 1000,
+    "max": 4500,
+    "step": 50
+   },
+   {
+    "key": "z1",
+    "label": "Kedalaman difraktor 1 (m)",
+    "type": "range",
+    "default": 300,
+    "min": 100,
+    "max": 700,
+    "step": 20
+   },
+   {
+    "key": "z2",
+    "label": "Kedalaman difraktor 2 (m)",
+    "type": "range",
+    "default": 550,
+    "min": 100,
+    "max": 800,
+    "step": 20
+   },
+   {
+    "key": "freq",
+    "label": "Frekuensi (Hz)",
+    "type": "range",
+    "default": 25,
+    "min": 10,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.05,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.05
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "tomografi",
+  "group": "Interpretasi",
+  "module": "m5",
+  "title": "Tomografi Waktu Tempuh",
+  "desc": "Forward modeling, inversi Tikhonov, kurva-L",
+  "params": [
+   {
+    "key": "v_bg",
+    "label": "Kecepatan latar (m/s)",
+    "type": "range",
+    "default": 1500,
+    "min": 500,
+    "max": 4000,
+    "step": 50
+   },
+   {
+    "key": "anomali",
+    "label": "Kontras anomali (%)",
+    "type": "range",
+    "default": 20,
+    "min": 5,
+    "max": 35,
+    "step": 1
+   },
+   {
+    "key": "noise",
+    "label": "Noise waktu (ms)",
+    "type": "range",
+    "default": 0.2,
+    "min": 0,
+    "max": 3,
+    "step": 0.1
+   },
+   {
+    "key": "lam",
+    "label": "Regularisasi λ",
+    "type": "range",
+    "default": 5,
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "seismologi",
+  "group": "Interpretasi",
+  "module": "m4",
+  "title": "Seismologi: Picking & Hiposenter",
+  "desc": "STA/LTA + AIC, Wadati, metode Geiger, magnitudo",
+  "params": [
+   {
+    "key": "ex",
+    "label": "Episenter x (km)",
+    "type": "range",
+    "default": 25,
+    "min": -20,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "key": "ey",
+    "label": "Episenter y (km)",
+    "type": "range",
+    "default": 15,
+    "min": -30,
+    "max": 45,
+    "step": 1
+   },
+   {
+    "key": "ez",
+    "label": "Kedalaman (km)",
+    "type": "range",
+    "default": 10,
+    "min": 2,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "key": "vp",
+    "label": "Vp (km/s)",
+    "type": "range",
+    "default": 6,
+    "min": 4,
+    "max": 8,
+    "step": 0.1
+   },
+   {
+    "key": "vpvs",
+    "label": "Vp/Vs",
+    "type": "range",
+    "default": 1.73,
+    "min": 1.6,
+    "max": 1.9,
+    "step": 0.01
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.005,
+    "min": 0,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "key": "threshold",
+    "label": "Ambang STA/LTA",
+    "type": "range",
+    "default": 5,
+    "min": 2,
+    "max": 20,
+    "step": 0.5
+   },
+   {
+    "key": "amp_scale",
+    "label": "Faktor skala amplitudo (mm)",
+    "type": "range",
+    "default": 10,
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy"
+  ]
+ },
+ {
+  "id": "ml-regresi",
+  "group": "Machine Learning",
+  "module": "m6",
+  "title": "Regresi Kecepatan",
+  "desc": "Prediksi Vp dari porositas, lempung, kedalaman",
+  "params": [
+   {
+    "key": "algo",
+    "label": "Algoritma",
+    "type": "select",
+    "default": "rf",
+    "options": [
+     [
+      "linear",
+      "Regresi linear"
+     ],
+     [
+      "rf",
+      "Random Forest"
+     ],
+     [
+      "xgb",
+      "XGBoost"
+     ],
+     [
+      "svr",
+      "SVR (RBF)"
+     ]
+    ]
+   },
+   {
+    "key": "n",
+    "label": "Jumlah sampel",
+    "type": "range",
+    "default": 500,
+    "min": 100,
+    "max": 3000,
+    "step": 100
+   },
+   {
+    "key": "noise",
+    "label": "Noise Vp (km/s)",
+    "type": "range",
+    "default": 0.12,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.01
+   },
+   {
+    "key": "test",
+    "label": "Data uji (%)",
+    "type": "range",
+    "default": 25,
+    "min": 10,
+    "max": 40,
+    "step": 5
+   },
+   {
+    "key": "cv",
+    "label": "Fold CV",
+    "type": "range",
+    "default": 5,
+    "min": 3,
+    "max": 10,
+    "step": 1
+   },
+   {
+    "key": "trees",
+    "label": "Jumlah pohon",
+    "type": "range",
+    "default": 100,
+    "min": 20,
+    "max": 300,
+    "step": 10
+   },
+   {
+    "key": "depth",
+    "label": "Kedalaman pohon",
+    "type": "range",
+    "default": 6,
+    "min": 2,
+    "max": 15,
+    "step": 1
+   },
+   {
+    "key": "lr",
+    "label": "Learning rate (XGBoost)",
+    "type": "range",
+    "default": 0.1,
+    "min": 0.01,
+    "max": 0.5,
+    "step": 0.01
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy",
+   "scikit-learn",
+   "xgboost"
+  ]
+ },
+ {
+  "id": "ml-klasifikasi",
+  "group": "Machine Learning",
+  "module": "m6",
+  "title": "Klasifikasi Sinyal",
+  "desc": "Gempa, noise, spike, ledakan: SVM, RF, XGBoost",
+  "params": [
+   {
+    "key": "algo",
+    "label": "Algoritma",
+    "type": "select",
+    "default": "svm",
+    "options": [
+     [
+      "svm",
+      "SVM (RBF)"
+     ],
+     [
+      "rf",
+      "Random Forest"
+     ],
+     [
+      "xgb",
+      "XGBoost"
+     ],
+     [
+      "logreg",
+      "Regresi logistik"
+     ]
+    ]
+   },
+   {
+    "key": "n",
+    "label": "Sampel per kelas",
+    "type": "range",
+    "default": 150,
+    "min": 40,
+    "max": 600,
+    "step": 10
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.3,
+    "min": 0.05,
+    "max": 1.2,
+    "step": 0.05
+   },
+   {
+    "key": "test",
+    "label": "Data uji (%)",
+    "type": "range",
+    "default": 25,
+    "min": 10,
+    "max": 40,
+    "step": 5
+   },
+   {
+    "key": "cv",
+    "label": "Fold CV",
+    "type": "range",
+    "default": 5,
+    "min": 3,
+    "max": 10,
+    "step": 1
+   },
+   {
+    "key": "C",
+    "label": "C (SVM/logistik)",
+    "type": "range",
+    "default": 10,
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1
+   },
+   {
+    "key": "trees",
+    "label": "Jumlah pohon",
+    "type": "range",
+    "default": 100,
+    "min": 20,
+    "max": 300,
+    "step": 10
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy",
+   "scikit-learn",
+   "xgboost"
+  ]
+ },
+ {
+  "id": "ml-clustering",
+  "group": "Machine Learning",
+  "module": "m6",
+  "title": "Clustering Waveform",
+  "desc": "K-Means, PCA, silhouette",
+  "params": [
+   {
+    "key": "k",
+    "label": "Jumlah klaster k",
+    "type": "range",
+    "default": 4,
+    "min": 2,
+    "max": 8,
+    "step": 1
+   },
+   {
+    "key": "n",
+    "label": "Sampel per kelas",
+    "type": "range",
+    "default": 120,
+    "min": 40,
+    "max": 400,
+    "step": 10
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.2,
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy",
+   "scipy",
+   "scikit-learn"
+  ]
+ },
+ {
+  "id": "cnn-picking",
+  "group": "Machine Learning",
+  "module": "m7",
+  "title": "Deep Learning: CNN Picking P",
+  "desc": "CNN 1-D dari nol (NumPy) vs AIC vs STA/LTA",
+  "params": [
+   {
+    "key": "ntrain",
+    "label": "Sampel latih",
+    "type": "range",
+    "default": 600,
+    "min": 200,
+    "max": 2000,
+    "step": 100
+   },
+   {
+    "key": "epochs",
+    "label": "Epoch",
+    "type": "range",
+    "default": 8,
+    "min": 2,
+    "max": 25,
+    "step": 1
+   },
+   {
+    "key": "lr",
+    "label": "Learning rate",
+    "type": "range",
+    "default": 0.01,
+    "min": 0.001,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "key": "noise",
+    "label": "Noise (σ)",
+    "type": "range",
+    "default": 0.2,
+    "min": 0.02,
+    "max": 0.6,
+    "step": 0.02
+   },
+   {
+    "key": "tol",
+    "label": "Toleransi galat (ms)",
+    "type": "range",
+    "default": 50,
+    "min": 10,
+    "max": 200,
+    "step": 10
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  ],
+  "packages": [
+   "numpy"
+  ]
+ }
+]
