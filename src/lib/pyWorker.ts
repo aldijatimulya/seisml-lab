@@ -13,7 +13,7 @@ async function init() {
 }
 
 self.onmessage = async (e: MessageEvent) => {
-  const { id, code, params, packages, file } = e.data
+  const { id, code, params, packages, file, assets = [] } = e.data
   const status = (s: string) => self.postMessage({ id, status: s })
   try {
     status('Memuat Python (pertama kali bisa 10–60 detik)…')
@@ -21,6 +21,8 @@ self.onmessage = async (e: MessageEvent) => {
     const py = await ready
     status('Memuat pustaka: ' + packages.join(', ') + '…')
     await py.loadPackage(packages)
+    py.FS.mkdirTree('/data')
+    for (const a of assets) py.FS.writeFile('/data/' + a.name, new Uint8Array(a.buffer))
     if (file) {
       py.FS.writeFile('/tmp/upload', new Uint8Array(file.buffer))
       params.file_path = '/tmp/upload'
@@ -38,6 +40,8 @@ json.dumps(_ns["run"](json.loads(_params)), allow_nan=False, default=lambda o: o
     self.postMessage({ id, result: JSON.parse(out) })
   } catch (err: any) {
     const lines = String(err?.message ?? err).trim().split('\n')
-    self.postMessage({ id, error: lines.slice(-4).join('\n') })
+    const i = lines.findIndex((l) => l.startsWith('ValueError: '))
+    // pesan validasi ditampilkan bersih; kesalahan lain tetap dengan jejaknya
+    self.postMessage({ id, error: i >= 0 ? lines.slice(i).join('\n').slice(12) : lines.slice(-4).join('\n') })
   }
 }

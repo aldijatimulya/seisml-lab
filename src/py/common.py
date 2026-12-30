@@ -42,3 +42,11 @@ def ricker(f, dt, length=None):
 
 def result(metrics=None, plots=None, notes=None, table=None):
     return dict(metrics=metrics or {}, plots=plots or [], notes=notes or [], table=table)
+
+def data_path(name):
+    """Data asli: /data di browser, public/data saat dijalankan lokal."""
+    import os
+    p = "/data/" + name
+    if os.path.exists(p):
+        return p
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public", "data", name)

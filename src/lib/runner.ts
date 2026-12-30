@@ -5,7 +5,7 @@ let cancel: (() => void) | null = null
 
 export function stopPython() { worker?.terminate(); worker = null; cancel?.() }
 
-export function runPython(msg: { code: string; params: any; packages: string[]; file?: { name: string; buffer: ArrayBuffer } }, onStatus: (s: string) => void): Promise<any> {
+export function runPython(msg: { code: string; params: any; packages: string[]; file?: { name: string; buffer: ArrayBuffer }; assets?: { name: string; buffer: ArrayBuffer }[] }, onStatus: (s: string) => void): Promise<any> {
   if (cancel) stopPython() // hanya satu proses berjalan
   worker ??= new PyWorker()
   const id = ++seq

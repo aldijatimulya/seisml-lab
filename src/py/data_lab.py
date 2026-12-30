@@ -13,6 +13,9 @@ def demo():
 
 def run(p):
     path, name = p.get("file_path"), (p.get("file_name") or "").lower()
+    contoh = p.get("contoh", "sintetik")
+    if not path and contoh != "sintetik":
+        path, name = data_path(contoh), contoh
     if path:
         buf = open(path, "rb").read()
         if name.endswith((".sgy", ".segy")):

@@ -25,3 +25,11 @@
 ## Perangkat lunak
 - [SeisBench](https://seisbench.readthedocs.io/)
 - ObsPy, segyio, SciPy, scikit-learn, XGBoost, Pyodide
+
+## Data asli di platform
+- [Königsee, waktu tiba refraksi (pyGIMLi example-data, CC BY 4.0)](https://github.com/gimli-org/example-data)
+- [STEAD (Mousavi dkk., 2019, CC BY 4.0)](https://doi.org/10.1109/ACCESS.2019.2947848)
+- [ObsPy, rekaman contoh BW.RJOB](https://github.com/obspy/obspy)
+
+## Data refleksi asli (unduh sendiri, lalu unggah di lab Baca Data)
+- [40 shot gather Yilmaz, SEG-Y](https://seismicrocks.com/oz40.html)

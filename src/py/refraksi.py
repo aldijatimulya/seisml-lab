@@ -46,12 +46,38 @@ def depths(v, ti):
         h.append((ti[n-1]-acc) * v[n]*v[i] / (2*np.sqrt(v[n]**2-v[i]**2)))
     return h
 
+def read_sgt(path):
+    """Format pyGIMLi .sgt: posisi sensor (x, elevasi) lalu (tembak, geofon, waktu s)."""
+    L = [l for l in open(path).read().splitlines() if l.strip()]
+    n = int(L[0].split("#")[0])
+    pos = np.array([[float(v) for v in l.split()[:2]] for l in L[2:2+n]])
+    m = int(L[2+n].split("#")[0])
+    d = np.array([[float(v) for v in l.split()[:3]] for l in L[4+n:4+n+m]])
+    return pos, d[:, 0].astype(int)-1, d[:, 1].astype(int)-1, d[:, 2]
+
 def run(p):
     nl = int(p["layers"])
     rng = np.random.default_rng(int(p["seed"]))
     own = (p.get("picks") or "").strip()
     plots, notes, truth = [], [], None
-    if own:
+    real = p.get("source") == "nyata" and not own
+    if real:
+        pos, S, G_, T = read_sgt(data_path("koenigsee.sgt"))
+        shots = np.unique(S)
+        sh = shots[min(int(p["shot"]), len(shots))-1]
+        xs = pos[sh, 0]
+        sel = (S == sh) & ((pos[G_, 0] > xs) if p["side"] == "kanan" else (pos[G_, 0] < xs))
+        if sel.sum() < 3*nl:
+            raise ValueError(f"Titik tembak di x = {xs:g} m hanya punya {int(sel.sum())} geofon di arah {p['side']}. Ganti arah atau nomor tembakan.")
+        x = np.abs(pos[G_[sel], 0]-xs); tp = T[sel]
+        o = np.argsort(x); x, tp = x[o], tp[o]
+        plots.append(fig("DATA ASLI Koenigsee: semua waktu tiba (tembakan terpilih ditebalkan)",
+            [line(pos[G_[S == s], 0], T[S == s]*1000, f"tembak x={pos[s,0]:g}", mode="lines+markers", showlegend=False,
+                  opacity=1 if s == sh else .3, line=dict(width=3 if s == sh else 1)) for s in shots], "Posisi geofon (m)", "Waktu tiba (ms)"))
+        plots.append(fig("Topografi lintasan", [line(pos[:, 0], pos[:, 1], "elevasi"), points([xs], [pos[sh, 1]], "titik tembak", marker=dict(size=12, symbol="star"))], "x (m)", "Elevasi (m)"))
+        notes.append(f"DATA LAPANGAN (pyGIMLi example-data, CC BY 4.0): tembakan x = {xs:g} m, arah {p['side']}, {len(x)} waktu tiba. Tidak ada model 'benar' sebagai pembanding.")
+        notes.append(f"Elevasi lintasan bervariasi {np.ptp(pos[:,1]):.1f} m dan koreksi topografi tidak diterapkan. Bandingkan tembakan maju dan mundur: hasil yang berbeda menandakan lapisan miring atau tidak rata.")
+    elif own:
         rows = [r.replace(";", ",").split(",") for r in own.splitlines() if r.strip()]
         def num(r):
             try:
@@ -110,6 +136,8 @@ def run(p):
     v_est = [1/s for s, _, _ in segs]
     ti = [c for _, c, _ in segs[1:]]
     h_est = depths(v_est, ti)
+    if min(h_est) <= 0:
+        raise ValueError(f"Model {nl} lapisan menghasilkan tebal negatif (tidak fisis): data tidak mendukungnya. Gunakan lebih sedikit lapisan atau tembakan lain.")
     edges = (0,) + cuts + (len(x),)
     tr = [points(x, tp*1000, "waktu tiba")]
     for k, (s, c, _) in enumerate(segs):

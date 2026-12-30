@@ -82,6 +82,26 @@
   "desc": "Unggah data, lihat header, filter, normalisasi, ekspor",
   "params": [
    {
+    "key": "contoh",
+    "label": "Contoh bawaan (bila tidak unggah file)",
+    "type": "select",
+    "default": "stead_contoh.mseed",
+    "options": [
+     [
+      "stead_contoh.mseed",
+      "ASLI: gempa M4.3 STEAD (E,N,Z)"
+     ],
+     [
+      "rjob.mseed",
+      "ASLI: stasiun BW.RJOB"
+     ],
+     [
+      "sintetik",
+      "Sintetik: 24 trace"
+     ]
+    ]
+   },
+   {
     "key": "file",
     "label": "File (.sgy .segy .mseed .csv), kosongkan untuk contoh",
     "type": "file"
@@ -171,6 +191,10 @@
   "packages": [
    "numpy",
    "scipy"
+  ],
+  "assets": [
+   "rjob.mseed",
+   "stead_contoh.mseed"
   ]
  },
  {
@@ -342,6 +366,47 @@
   "desc": "First-break picking, kurva T-X, kecepatan dan kedalaman lapisan",
   "params": [
    {
+    "key": "source",
+    "label": "Sumber data",
+    "type": "select",
+    "default": "nyata",
+    "options": [
+     [
+      "nyata",
+      "Data lapangan asli (Koenigsee)"
+     ],
+     [
+      "sintetik",
+      "Sintetik (model diketahui)"
+     ]
+    ]
+   },
+   {
+    "key": "shot",
+    "label": "Data asli: nomor tembakan (1–15)",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 15,
+    "step": 1
+   },
+   {
+    "key": "side",
+    "label": "Data asli: arah geofon",
+    "type": "select",
+    "default": "kanan",
+    "options": [
+     [
+      "kanan",
+      "Kanan (maju)"
+     ],
+     [
+      "kiri",
+      "Kiri (mundur)"
+     ]
+    ]
+   },
+   {
     "key": "layers",
     "label": "Jumlah lapisan",
     "type": "select",
@@ -463,6 +528,9 @@
   ],
   "packages": [
    "numpy"
+  ],
+  "assets": [
+   "koenigsee.sgt"
   ]
  },
  {
@@ -1120,6 +1188,76 @@
   ],
   "packages": [
    "numpy"
+  ]
+ },
+ {
+  "id": "picking-nyata",
+  "group": "Machine Learning",
+  "module": "m7",
+  "title": "Data Asli: Uji Picker Gempa",
+  "desc": "STA/LTA, AIC, dan CNN diuji pada rekaman gempa nyata (STEAD) terhadap pick manual",
+  "assets": [
+   "stead100.npz"
+  ],
+  "packages": [
+   "numpy",
+   "scipy"
+  ],
+  "params": [
+   {
+    "key": "ntrain",
+    "label": "Sampel latih sintetik",
+    "type": "range",
+    "default": 800,
+    "min": 200,
+    "max": 2000,
+    "step": 100
+   },
+   {
+    "key": "epochs",
+    "label": "Epoch latih sintetik",
+    "type": "range",
+    "default": 8,
+    "min": 2,
+    "max": 20,
+    "step": 1
+   },
+   {
+    "key": "ft",
+    "label": "Epoch fine-tune pada data asli",
+    "type": "range",
+    "default": 10,
+    "min": 0,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "key": "tol",
+    "label": "Toleransi galat (ms)",
+    "type": "range",
+    "default": 200,
+    "min": 50,
+    "max": 1000,
+    "step": 50
+   },
+   {
+    "key": "show",
+    "label": "Rekaman uji yang ditampilkan",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 40,
+    "step": 1
+   },
+   {
+    "key": "seed",
+    "label": "Seed acak",
+    "type": "range",
+    "default": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
   ]
  }
 ]

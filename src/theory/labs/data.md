@@ -1,3 +1,7 @@
+## Contoh data asli
+- **STEAD** (CC BY 4.0): gempa lokal M4.3, jarak 101 km, stasiun TA.109C, komponen E, N, Z (trace 1, 2, 3). Pick manual: P pada 6,00 s dan S pada 17,63 s. Coba temukan sendiri (P paling jelas di trace 3, komponen Z). Waktu kejadian asli tidak disimpan di file contoh, sehingga header menunjukkan 1970.
+- **BW.RJOB**: rekaman tiga komponen bawaan [ObsPy](https://github.com/obspy/obspy).
+
 ## Langkah 1 — Baca header
 Pastikan interval sampel, jumlah sampel, dan format benar. Bila $\Delta t$ kosong atau salah, isi **dt manual**. Frekuensi Nyquist $f_N=1/(2\Delta t)$.
 

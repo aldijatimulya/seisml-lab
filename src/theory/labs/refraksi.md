@@ -1,3 +1,8 @@
+## Data lapangan asli: Königsee
+714 waktu tiba pertama, 15 titik tembak, 63 posisi sensor. Sumber: [gimli-org/example-data](https://github.com/gimli-org/example-data), lisensi CC BY 4.0. Waktu tiba sudah dipick, jadi lab ini dimulai dari Langkah 3; Langkah 1–2 (picking) berlaku untuk data sintetik.
+
+**Latihan:** jalankan tembakan 1 arah kanan, lalu tembakan 15 arah kiri. Bandingkan V1, V2, dan h. Coba 3 lapisan dan nilai apakah penurunan RMS misfit cukup berarti. Model lapisan datar hanyalah pendekatan; kontras lateral memerlukan GRM atau tomografi refraksi.
+
 ## Langkah 1 — Waktu tiba teoretis (forward)
 Lapisan ke-$n$:
 $$t_n(x)=\frac{x}{V_n}+\sum_{i=1}^{n-1}\frac{2h_i\sqrt{V_n^2-V_i^2}}{V_nV_i}$$

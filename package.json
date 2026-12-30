@@ -9,8 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "katex": "^0.19.4",
+    "lucide-react": "^1.96.0",
     "marked": "^18.4.4",
     "plotly.js-dist-min": "^4.4.0",
     "react": "^19.3.1",

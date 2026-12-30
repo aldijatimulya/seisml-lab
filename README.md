@@ -1,5 +1,5 @@
 # SEISML LAB
-Platform belajar dan analisis seismik: teori + rumus, 13 lab Python (di browser, via Pyodide), machine learning, dan Supabase.
+Platform belajar dan analisis seismik: teori + rumus, 14 lab Python (di browser, via Pyodide), machine learning, dan Supabase.
 
 ## Jalankan di komputer sendiri
     npm ci
@@ -44,7 +44,19 @@ Setelah akun Anda dibuat, Anda bisa mematikan pendaftaran baru di pengaturan Aut
     python tests/test_io.py
 
 ## Batasan
-- Data latih ML dan sebagian besar contoh adalah **sintetik**; hasilnya untuk belajar, bukan klaim penelitian.
+- Data asli: refraksi Königsee, 100 gempa STEAD, contoh BW.RJOB (lihat `public/data/ATTRIBUTION.md`). Lab lainnya masih **sintetik**.
+- Data refleksi prestack asli belum disertakan.
 - Deep learning hanya CNN kecil. U-Net, LSTM, PhaseNet, EQTransformer: teori saja.
 - Tomografi memakai sinar lurus; migrasi Kirchhoff disederhanakan.
 - Belum ada peta WebGIS.
+
+## Seismic Processing Laboratory (`#/alur`)
+Sepuluh tahap pada satu model sintetik: akuisisi, shot gather, pra-pengolahan, first break, tomografi refraksi & statik,
+analisis kecepatan, NMO, stacking, migrasi, interpretasi. Kode: `src/py/proses.py`; uji: `python tests/test_proses.py`.
+
+Batasan: data hasil pemodelan (Born/Kirchhoff, kecepatan efektif per reflektor), bukan data lapangan;
+belum ada residual statics, dekonvolusi dalam alur, maupun impor SEG-Y ke alur ini.
+
+## Gambar
+
+Foto dan diagram ada di `public/img`. Periksa izin tiap gambar sebelum web dipublikasikan (lihat `public/img/SUMBER.md`).

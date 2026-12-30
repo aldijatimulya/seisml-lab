@@ -5,7 +5,7 @@ const lab = import.meta.glob('./theory/labs/*.md', { query: '?raw', import: 'def
 const code = import.meta.glob('./py/*.py', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 export type Param = { key: string; label: string; type: string; default?: any; min?: number; max?: number; step?: number; options?: [any, string][] }
-export type Lab = { id: string; group: string; module: string; title: string; desc: string; params: Param[]; packages: string[] }
+export type Lab = { id: string; group: string; module: string; title: string; desc: string; params: Param[]; packages: string[]; assets?: string[] }
 export const labs = labsJson as unknown as Lab[]
 export const labTheory = (id: string) => lab[`./theory/labs/${id}.md`] ?? ''
 export const labCode = (id: string) => code[`./py/${id === 'data' ? 'data_lab' : id.replace('-', '_')}.py`] ?? ''
